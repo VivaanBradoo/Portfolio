@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivaan Bradoo – Electronics and software projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#0f4c3a; --board-ink:#eaf5ee; --pad:#e8b94a;
+  --bg:#f1f4f1; --surface:#ffffff; --ink:#14231c; --muted:#4d6157; --line:#c9d6cd; --accent:#0f4c3a; --accent-ink:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1612;--surface:#12231c;--ink:#e6f0ea;--muted:#9bb2a6;--line:#25392f;--accent:#e8b94a;--accent-ink:#10200f;--board:#0a3a2c;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0b1612;--surface:#12231c;--ink:#e6f0ea;--muted:#9bb2a6;--line:#25392f;--accent:#e8b94a;--accent-ink:#10200f;--board:#0a3a2c;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pad);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{background:var(--board);color:var(--board-ink);padding:2rem 0 0;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.top nav{display:flex;gap:1.25rem;font-weight:500}
+.top a{text-decoration:none;opacity:.85}.top a:hover{opacity:1;text-decoration:underline}
+.theme{background:none;border:1px solid rgba(234,245,238,.45);color:inherit;border-radius:999px;padding:.3rem .9rem;font:inherit;cursor:pointer}
+.hero h1{font-size:clamp(3rem,11vw,7.5rem);font-weight:800;letter-spacing:-.03em;margin:3.5rem 0 1.25rem}
+.hero p.lead{max-width:36rem;font-size:1.25rem;margin:0 0 2rem;color:#cfe5d7}
+.mode{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem}
+.mode span{margin-right:.5rem;color:#cfe5d7}
+.mode button{font:inherit;font-weight:600;border:2px solid var(--pad);background:transparent;color:var(--board-ink);padding:.45rem 1.1rem;border-radius:999px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--pad);color:#2a1f05}
+.trace{display:block;width:100%;height:auto;margin-top:.5rem}
+.trace path{fill:none;stroke:var(--pad);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.8s ease-out .2s forwards}
+.trace circle{fill:var(--pad)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:4rem 0 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1.5rem;font-weight:700}
+.projects{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+.card[hidden]{display:none}
+.card h3{font-size:1.4rem}
+.card p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.chips li{font-size:.85rem;border:1px solid var(--line);border-radius:3px;padding:.1rem .55rem}
+.card .area{font-size:.9rem;font-weight:600;color:var(--accent)}
+.card a.repo{margin-top:auto;font-weight:600;width:fit-content}
+.two{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+dl{margin:0}dt{font-weight:600;margin-top:1rem}dd{margin:0;color:var(--muted)}
+.edu li{margin-bottom:1rem}
+.edu b{display:block}
+ul.plain{margin:0;padding:0;list-style:none}
+.certs h3{font-size:1.15rem;margin:1.25rem 0 .4rem}
+.certs ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.contact{padding-bottom:4rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+.links a{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:.7rem 1.3rem;border-radius:4px}
+.links a:hover{filter:brightness(1.1)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <strong>Vivaan Bradoo</strong>
+      <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#about">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <button class="theme" id="theme" type="button">Switch theme</button>
+    </div>
+    <h1>Vivaan Bradoo</h1>
+    <p class="lead">Electronics and telecommunication student in Pune. I build the sensors, boards and the web apps that read them.</p>
+    <div class="mode" role="group" aria-label="Filter projects">
+      <span>Show projects for</span>
+      <button type="button" data-f="all" aria-pressed="true">Everything</button>
+      <button type="button" data-f="hw" aria-pressed="false">Hardware</button>
+      <button type="button" data-f="sw" aria-pressed="false">Software</button>
+    </div>
+  </div>
+  <svg class="trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 H90 C130 60 130 15 170 15 S210 105 250 105 S290 15 330 15 S370 105 410 105 S440 60 470 60 H520 V20 H600 V100 H680 V20 H760 V100 H840 V60 H1100 L1115 60 L1128 20 L1142 100 L1156 60 H1200"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects" id="grid">
+      <article class="card" data-t="hw sw">
+        <span class="area">IoT and embedded</span>
+        <h3>CARS: Crash Analysis and Recording System</h3>
+        <p>Low-cost vehicle telemetry platform that detects accidents and potholes and measures road roughness. Runs on an ESP32 with an MPU6050 IMU and GNSS. I built the web stack: a React frontend with Leaflet maps and a Supabase backend.</p>
+        <ul class="chips"><li>ESP32</li><li>MPU6050</li><li>GNSS</li><li>React</li><li>Leaflet</li><li>Supabase</li></ul>
+      </article>
+      <article class="card" data-t="hw">
+        <span class="area">IoT and embedded</span>
+        <h3>Solar Panel Aligner</h3>
+        <p>Turns a solar panel toward the sun to raise power output. A microcontroller reads LDR sensors, compares light intensity and adjusts the panel’s position.</p>
+        <ul class="chips"><li>Microcontroller</li><li>LDR sensors</li></ul>
+      </article>
+      <article class="card" data-t="hw sw">
+        <span class="area">AI and ML</span>
+        <h3>Smart Air Purifier</h3>
+        <p>An MQ135 sensor measures pollutants and drives fans fitted with HEPA and carbon filters. A Gemini 2.5 Flash layer gives real-time suggestions, backed by Supabase. I wrote the accompanying paper in Springer LNCS format.</p>
+        <ul class="chips"><li>MQ135</li><li>HEPA and carbon</li><li>Gemini 2.5 Flash</li><li>Supabase</li></ul>
+      </article>
+      <article class="card" data-t="sw">
+        <span class="area">Blockchain and operating systems</span>
+        <h3>Solana OS Simulator</h3>
+        <p>Maps Solana’s blockchain architecture onto operating system primitives (processes, scheduling and memory) to study its internals through an OS-design lens.</p>
+        <a class="repo" href="https://github.com/VivaanBradoo/OS-Solana">View on GitHub</a>
+      </article>
+      <article class="card" data-t="sw">
+        <span class="area">Data structures</span>
+        <h3>Shortest Distance WebApp</h3>
+        <p>Finds the shortest path between two points in Pune, focused on VIT, its branches and the surrounding areas. Uses Dijkstra’s algorithm.</p>
+        <a class="repo" href="https://github.com/VivaanBradoo/DS-CP">View on GitHub</a>
+      </article>
+      <article class="card" data-t="sw">
+        <span class="area">Web development</span>
+        <h3>Quiz Website</h3>
+        <p>A platform to create and host quizzes, with results tracking and a leaderboard. Built with Python, HTML and JavaScript.</p>
+        <a class="repo" href="https://github.com/VivaanBradoo/betterQuizzie">View on GitHub</a>
+      </article>
+      <article class="card" data-t="sw">
+        <span class="area">Operating systems</span>
+        <h3>Banking Website</h3>
+        <p>A frontend banking app that applies OS concurrency to fund transfers. Users can hold multiple accounts. A binary semaphore and per-account mutex locks, ordered by account ID to avoid deadlocks, protect each transfer. A demo mode shows concurrent transfers and lock activity.</p>
+        <a class="repo" href="https://github.com/VivaanBradoo/OS-Banking">View on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="two">
+    <div>
+      <h2>Education</h2>
+      <ul class="plain edu">
+        <li><b>B.Tech, Electronics and Telecommunication</b>Vishwakarma Institute of Technology, Pune. Third year, ongoing. CGPA 8.83, highest SGPA 9.05.</li>
+        <li><b>Higher Secondary, 2024</b>SNBP International School, Pune. 89.2%.</li>
+        <li><b>High School, 2022</b>Amanora School, Pune. 88.6%.</li>
+      </ul>
+    </div>
+    <div id="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Languages</dt><dd>Python, Java, C, C++, HTML, CSS</dd>
+        <dt>Embedded and design tools</dt><dd>Keil, NGSpice, LTSpice</dd>
+        <dt>Web</dt><dd>Node.js, Flask, React, Leaflet, Supabase</dd>
+        <dt>Interests</dt><dd>Data structures and algorithms, programming, shell, machine learning, operating systems, open source</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="certs">
+    <h2>Certifications</h2>
+    <div class="two">
+      <div>
+        <h3>Infosys, 2024–25</h3>
+        <ul><li>Artificial Intelligence Foundation</li><li>Introduction to Deep Learning</li><li>Introduction to Natural Language Processing</li><li>Generative AI for All</li><li>Python Foundation</li><li>Front End Web Developer</li><li>Introduction to Microcontrollers and Coding (Centrado kit)</li></ul>
+        <h3>2024</h3>
+        <ul><li>TRF Level-1 Workshop, Vishwakarma Institute of Technology</li></ul>
+      </div>
+      <div>
+        <h3>Coursera, 2026</h3>
+        <ul><li>4G Network Fundamentals</li><li>5G Network Fundamentals</li><li>Blockchain and Cryptocurrency Explained</li><li>Financial Technology (Fintech) Innovations</li><li>Innovations in Investment Technology: Artificial Intelligence</li><li>Raising Capital: Credit Tech, Coin Offerings, and Crowdfunding</li><li>The Future of Payment Technologies</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Get in touch</h2>
+    <p>Open to internships and collaborations on embedded, IoT and web projects.</p>
+    <div class="links">
+      <a href="mailto:vivaanbradooedu@gmail.com">Email me</a>
+      <a href="https://github.com/VivaanBradoo">GitHub</a>
+      <a href="https://www.linkedin.com/in/vivaan-bradoo">LinkedIn</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Vivaan Bradoo. Pune, India.</div></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.mode button'),cards=document.querySelectorAll('#grid .card');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.dataset.t.split(' ').indexOf(f)>-1)});
+  })});
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    r.dataset.theme=dark?'light':'dark';
+  });
+})();
+</script>
+</body>
+</html>
